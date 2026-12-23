@@ -108,3 +108,83 @@ To connect to your approved REST API:
 - Expand Navigation Compose with additional screens and arguments.
 - Polish Material 3 UI design, error handling, and loading states.
 - Final testing and documentation.
+
+## Milestone 1 – REST API Integration (Photon Geocoding API)
+
+### 1. API Overview
+
+SchoolPool uses the Photon Geocoding API to search for locations and retrieve address information and geographic coordinates.
+
+The API allows users to search for places such as schools, hospitals, streets, and cities. The returned location information will support location selection and carpool matching in future milestones.
+
+**API:** Photon Geocoding API  
+**Base URL:** `https://photon.komoot.io/`  
+**Endpoint:** `api/`  
+**HTTP Method:** GET
+
+### 2. Technologies Used
+
+- Kotlin
+- Retrofit
+- Gson Converter
+- Kotlin Coroutines
+- Android ViewModel
+- StateFlow
+
+### 3. Project Structure
+
+The API integration follows the MVVM and Repository architecture.
+
+- **RetrofitInstance.kt:** Configures Retrofit and creates the API service.
+- **PhotonApiService.kt:** Defines the API request using the GET method and query parameters.
+- **PhotonResponse.kt:** Contains Kotlin data classes representing the API response.
+- **LocationRepository.kt:** Communicates with the Photon API through Retrofit.
+- **LocationViewModel.kt:** Manages API requests, loading state, errors, and returned location data.
+
+### 4. API Request and Response
+
+The API accepts a location search query through the `q` parameter. The `limit` parameter controls the maximum number of returned results.
+
+Example request:
+
+`https://photon.komoot.io/api/?q=Milton&limit=5`
+
+The response contains location features with information such as:
+
+- Location name
+- Street name
+- House number
+- City
+- Province or state
+- Country
+- Longitude
+- Latitude
+
+### 5. Testing and Results
+
+The API was tested using different search queries, including:
+
+- Milton
+- Milton District Hospital
+- Milton District High School
+
+The API successfully returned location information, including street addresses and geographic coordinates.
+
+An invalid or unrecognized search query returned an empty result list. This was handled by checking whether the response contained any location features.
+
+An API connectivity error was also tested by using an invalid host address. The exception was caught and logged rather than crashing the application.
+
+### 6. Error Handling
+
+The ViewModel uses a try-catch block to handle exceptions during API requests.
+
+The implementation handles:
+- Successful API responses.
+- Empty search results.
+- Network and API request exceptions.
+
+### 7. Milestone 1 Outcome
+
+The Photon Geocoding API was successfully integrated using Retrofit and Gson. Location information was retrieved and parsed into Kotlin data classes.
+
+The API results were verified through Android Studio Logcat. This completes the REST API integration portion of Milestone 1.
