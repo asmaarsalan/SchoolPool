@@ -23,7 +23,7 @@ class LocationViewModel : ViewModel() {
     val errorMessage: StateFlow<String?> = _errorMessage
 
     init {
-        searchLocations("Miltooudijdfjk, Ontario")
+        searchLocations("Elsie Mcgill Secondary School, Ontario")
     }
     fun searchLocations(query: String) {
         viewModelScope.launch {
@@ -32,6 +32,7 @@ class LocationViewModel : ViewModel() {
 
             try {
                 val response = repository.searchLocations(query)
+                Log.d("SchoolPoolAPI", "Search query: $query")
                 _locations.value = response
                 if (response.features.isNullOrEmpty()) {
                     Log.d("SchoolPoolAPI", "No locations found for: $query")
