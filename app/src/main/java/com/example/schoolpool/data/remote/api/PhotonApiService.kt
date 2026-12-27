@@ -1,8 +1,8 @@
-package com.example.finalproject_fall26.data.remote.api
+package com.example.schoolpool.data.remote.api
 
 import retrofit2.http.GET
 import retrofit2.http.Query
-import com.example.finalproject_fall26.data.remote.model.PhotonResponse
+import com.example.schoolpool.data.remote.model.PhotonResponse
 import retrofit2.http.Headers
 interface PhotonApiService {
 

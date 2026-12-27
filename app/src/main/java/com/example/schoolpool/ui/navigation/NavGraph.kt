@@ -1,12 +1,12 @@
-package com.example.finalproject_fall26.ui.navigation
+package com.example.schoolpool.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.finalproject_fall26.ui.screens.DetailScreen
-import com.example.finalproject_fall26.ui.screens.HomeScreen
+import com.example.schoolpool.ui.screens.DetailScreen
+import com.example.schoolpool.ui.screens.HomeScreen
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")

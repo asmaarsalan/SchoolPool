@@ -1,4 +1,4 @@
-package com.example.finalproject_fall26.ui.screens
+package com.example.schoolpool.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*

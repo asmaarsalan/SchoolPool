@@ -37,7 +37,7 @@ The project is configured using Kotlin DSL and Gradle Version Catalogs (`gradle/
 The project follows a clean and consistent package structure under `com.example.finalproject_fall26/`:
 
 ```text
-com.example.finalproject_fall26/
+com.example.schoolpool/
 │
 ├── data/
 │   ├── remote/
@@ -70,7 +70,7 @@ The starter template compiles and runs out-of-the-box without requiring Firebase
 
 1. Go to the [Firebase Console](https://console.firebase.google.com/).
 2. Create a new Firebase project (or use an existing one).
-3. Add an **Android app** to your Firebase project using the application ID: `com.example.finalproject_fall26`.
+3. Add an **Android app** to your Firebase project using the application ID: com.example.schoolpool/.
 4. Download the `google-services.json` configuration file.
 5. Place the `google-services.json` file directly inside your app module directory (`app/google-services.json`).
 6. Sync your project with Gradle. The Google Services plugin will automatically detect the file and enable Firebase services.
@@ -188,3 +188,76 @@ The implementation handles:
 The Photon Geocoding API was successfully integrated using Retrofit and Gson. Location information was retrieved and parsed into Kotlin data classes.
 
 The API results were verified through Android Studio Logcat. This completes the REST API integration portion of Milestone 1.
+
+---
+
+## Milestone 2 – Firebase Authentication and Cloud Firestore Integration
+
+### 1. Firebase Project Setup
+
+SchoolPool is connected to Firebase using the Firebase project created specifically for this application.
+
+The following Firebase services were configured:
+
+- Firebase Authentication
+- Cloud Firestore
+
+Email/Password authentication was enabled for testing.
+
+### 2. Firestore Database Structure
+
+The Cloud Firestore database contains three collections:
+
+**users**
+- parentName (String)
+- email (String)
+- isOfferingRide (Boolean)
+- isLookingForRide (Boolean)
+
+**rideOffers**
+- driverId (String)
+- pickupLocation (String)
+- dropoffLocation (String)
+- transportationType (String)
+- availableSeats (Number)
+- isRecurring (Boolean)
+- pickupTime (String)
+- dropoffTime (String)
+
+**rideRequests**
+- parentId (String)
+- rideId (String)
+- requestedTransportation (String)
+- requestStatus (String)
+
+### 3. Project Structure
+
+The Firebase integration follows the MVVM and Repository architecture.
+
+- **AuthRepository.kt:** Handles Firebase email/password sign-in.
+- **AuthViewModel.kt:** Passes authentication requests to the repository.
+- **FirestoreRepository.kt:** Handles Firestore document write and read operations.
+- **FirestoreViewModel.kt:** Connects Firestore operations to the application layer.
+
+### 4. Firestore Write and Read Operations
+
+The application successfully performed the following operations:
+
+- Signed in using a Firebase Authentication test account.
+- Added a test parent document to the `users` collection.
+- Retrieved parent documents from the `users` collection.
+- Logged the operation results in Android Studio Logcat.
+
+### 5. Testing and Results
+
+Firebase Authentication was tested successfully.
+
+Firestore write and read operations were also tested successfully. The newly created Test Parent document was verified in the Firebase Console.
+
+The test results were confirmed through Android Studio Logcat and the Cloud Firestore database.
+
+### 6. Milestone 2 Outcome
+
+Firebase Authentication and Cloud Firestore were successfully configured and integrated into SchoolPool.
+
+The application demonstrated successful authentication, Firestore data writing, and Firestore data retrieval using Kotlin, ViewModels, and Repositories.

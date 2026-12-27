@@ -8,13 +8,13 @@ if (file("google-services.json").exists()) {
 }
 
 android {
-    namespace = "com.example.finalproject_fall26"
+    namespace = "com.example.schoolpool"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.finalproject_fall26"
+        applicationId = "com.example.schoolpool"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -59,6 +59,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
+    implementation(libs.firebase.auth)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -1,4 +1,4 @@
-package com.example.finalproject_fall26
+package com.example.schoolpool
 
 import org.junit.Test
 

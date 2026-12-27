@@ -1,4 +1,4 @@
-package com.example.finalproject_fall26.viewmodel
+package com.example.schoolpool.viewmodel
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

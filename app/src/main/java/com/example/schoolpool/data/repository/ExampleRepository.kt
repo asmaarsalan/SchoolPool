@@ -1,7 +1,4 @@
-package com.example.finalproject_fall26.data.repository
-
-import com.google.firebase.firestore.FirebaseFirestore
-import com.example.finalproject_fall26.data.remote.api.RetrofitInstance
+package com.example.schoolpool.data.repository
 
 /**
  * Example Repository structure.

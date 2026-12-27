@@ -1,5 +1,5 @@
 
-package com.example.finalproject_fall26.data.remote.model
+package com.example.schoolpool.data.remote.model
 
 data class PhotonResponse(
     val type: String?,

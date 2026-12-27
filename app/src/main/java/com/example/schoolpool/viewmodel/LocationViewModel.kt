@@ -1,9 +1,9 @@
-package com.example.finalproject_fall26.viewmodel
+package com.example.schoolpool.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.finalproject_fall26.data.remote.model.PhotonResponse
-import com.example.finalproject_fall26.data.repository.LocationRepository
+import com.example.schoolpool.data.remote.model.PhotonResponse
+import com.example.schoolpool.data.repository.LocationRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch

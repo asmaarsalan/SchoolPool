@@ -1,4 +1,4 @@
-package com.example.finalproject_fall26.data.remote.api
+package com.example.schoolpool.data.remote.api
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
