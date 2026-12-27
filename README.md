@@ -34,7 +34,7 @@ The project is configured using Kotlin DSL and Gradle Version Catalogs (`gradle/
 ---
 
 ## C. Project Structure & Package Breakdown
-The project follows a clean and consistent package structure under `com.example.finalproject_fall26/`:
+The project follows a clean and consistent package structure under com.example.schoolpool:
 
 ```text
 com.example.schoolpool/
