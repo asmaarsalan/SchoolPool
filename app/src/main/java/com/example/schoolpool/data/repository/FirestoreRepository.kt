@@ -8,68 +8,66 @@ import com.google.firebase.auth.FirebaseAuth
 class FirestoreRepository {
     private val db = FirebaseFirestore.getInstance()
     fun addParent(
-        parentName: String,
-        email: String,
-        isOfferingRide: Boolean,
-        isLookingForRide: Boolean,
-        onSuccess: () -> Unit
+        parent: Parent,
+        onSuccess: () -> Unit,
+        onFailure: (Exception) -> Unit
     ) {
         val uid = FirebaseAuth.getInstance().currentUser?.uid
 
         if (uid == null) {
-            Log.e("SchoolPoolFirestore", "No authenticated user found.")
+            onFailure(Exception("No authenticated user found."))
             return
         }
-        val parent = Parent(
-            parentName = parentName,
-            email = email,
-            isOfferingRide = isOfferingRide,
-            isLookingForRide = isLookingForRide
-        )
-
-        db.collection("users")
+            db.collection("users")
             .document(uid)
             .set(parent)
             .addOnSuccessListener {
-                Log.d("SchoolPoolFirestore", "Parent added with UID: $uid")
+                Log.d("SchoolPoolFirestore", "Parent profile saved: $uid")
                 onSuccess()
             }
             .addOnFailureListener { exception ->
-                Log.e("SchoolPoolFirestore", "Error adding parent", exception)
+                Log.e("SchoolPoolFirestore", "Error saving parent profile", exception)
+                onFailure(exception)
             }
 
     }
     fun getParents(
-        onSuccess: () -> Unit
+        onSuccess: (Parent) -> Unit,
+        onFailure: (Exception) -> Unit
     ) {
         val uid = FirebaseAuth.getInstance().currentUser?.uid
 
         if (uid == null) {
-            Log.e("SchoolPoolFirestore", "No authenticated user found.")
+            onFailure(Exception("No authenticated user found."))
             return
         }
-
         db.collection("users")
             .document(uid)
             .get()
             .addOnSuccessListener { document ->
-                if (document.exists()){
-
-                    Log.d(
-                        "SchoolPoolFirestore",
-                        "Parent ID: ${document.id}, Data: ${document.data}"
-                    )
+                if (document.exists()) {
+                    val parent = document.toObject(Parent::class.java)
+                    if (parent != null) {
+                        Log.d(
+                            "SchoolPoolFirestore",
+                            "Parent profile retrieved: $uid"
+                        )
+                        onSuccess(parent)
+                    } else {
+                        onFailure(Exception("Unable to read parent profile."))
+                    }
                 } else {
-                    Log.d("SchoolPoolFirestore", "No parent profile found for UID: $uid")
+                    onFailure(Exception("Parent profile not found."))
                 }
-                onSuccess()
             }
             .addOnFailureListener { exception ->
                 Log.e(
                     "SchoolPoolFirestore",
-                    "Error getting parents",
+                    "Error getting parent profile",
                     exception
                 )
+                onFailure(exception)
             }
     }
+
 }

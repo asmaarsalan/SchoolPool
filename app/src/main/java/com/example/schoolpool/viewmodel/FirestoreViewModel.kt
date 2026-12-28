@@ -1,6 +1,7 @@
 package com.example.schoolpool.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.example.schoolpool.data.firebase.Parent
 import com.example.schoolpool.data.repository.FirestoreRepository
 
 class FirestoreViewModel : ViewModel() {
@@ -8,26 +9,24 @@ class FirestoreViewModel : ViewModel() {
     private val repository = FirestoreRepository()
 
     fun addParent(
-        parentName: String,
-        email: String,
-        isOfferingRide: Boolean,
-        isLookingForRide: Boolean,
-        onSuccess: () -> Unit
+        parent: Parent,
+        onSuccess: () -> Unit,
+        onFailure: (Exception) -> Unit
     ) {
         repository.addParent(
-            parentName = parentName,
-            email = email,
-            isOfferingRide = isOfferingRide,
-            isLookingForRide = isLookingForRide,
-            onSuccess = onSuccess
+            parent = parent,
+            onSuccess = onSuccess,
+            onFailure = onFailure
         )
     }
 
     fun getParents(
-        onSuccess: () -> Unit
+        onSuccess: (Parent) -> Unit,
+        onFailure: (Exception) -> Unit
     ) {
         repository.getParents(
-            onSuccess = onSuccess
+            onSuccess = onSuccess,
+            onFailure = onFailure
         )
     }
 }
