@@ -268,8 +268,8 @@ fun RegisterScreen(
                                     studentId = studentId.trim(),
                                     schoolName = schoolName.trim(),
                                     relationship = relationship,
-                                    isOfferingRide = accountType == "Ride Provider",
-                                    isLookingForRide = accountType == "Ride Seeker",
+                                    offeringRide = accountType == "Ride Provider",
+                                    lookingForRide = accountType == "Ride Seeker",
                                     verificationStatus = "Pending"
                                 )
 

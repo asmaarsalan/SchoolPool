@@ -10,6 +10,8 @@ interface PhotonApiService {
        @GET("api/")
     suspend fun searchLocations(
         @Query("q") query: String,
-        @Query("limit") limit: Int = 5
+        @Query("limit") limit: Int = 5,
+        @Query("lat") latitude: Double = 43.5183,
+        @Query("lon") longitude: Double = -79.8774
     ): PhotonResponse
 }

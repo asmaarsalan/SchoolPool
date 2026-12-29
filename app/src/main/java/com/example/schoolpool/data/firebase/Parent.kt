@@ -9,7 +9,7 @@ data class Parent(
     val studentId: String = "",
     val schoolName: String = "",
     val relationship: String = "",
-    val isOfferingRide: Boolean = false,
-    val isLookingForRide: Boolean = false,
+    val offeringRide: Boolean = false,
+    val lookingForRide: Boolean = false,
     val verificationStatus: String = "Pending"
 )

@@ -2,8 +2,6 @@
 package com.example.schoolpool.ui.screens
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -11,13 +9,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.schoolpool.viewmodel.FirestoreViewModel
+
 @Composable
 fun HomeScreen(
-    firestoreViewModel: FirestoreViewModel,
-    onNavigateToDetail: () -> Unit = {},
-    onNavigateToRegister: () -> Unit = {},
-    onNavigateToLogin: () -> Unit = {}
+    onNavigateToRegister: () -> Unit,
+    onNavigateToLogin: () -> Unit
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -26,13 +22,10 @@ fun HomeScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-
-            Spacer(modifier = Modifier.height(32.dp))
-
             Text(
                 text = "SchoolPool",
                 style = MaterialTheme.typography.headlineLarge,
@@ -40,49 +33,30 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.primary
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             Text(
                 text = "Connecting Parents. Sharing Rides.",
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.secondary,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
-                ) {
-                    Text(
-                        text = "Welcome to SchoolPool!",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Text(
-                        text = "A parent-powered school carpool community designed to make daily school travel easier, more convenient and connected."
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "Get Started",
+                text = "Welcome to SchoolPool!",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = "A parent-powered school carpool community designed to make daily school travel easier, more convenient and connected.",
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(40.dp))
 
             Button(
                 onClick = onNavigateToLogin,
@@ -91,18 +65,13 @@ fun HomeScreen(
                 Text("Parent Login")
             }
 
+            Spacer(modifier = Modifier.height(12.dp))
+
             OutlinedButton(
                 onClick = onNavigateToRegister,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Create Parent Account")
-            }
-
-            OutlinedButton(
-                onClick = onNavigateToDetail,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Additional Screen (Temporary)")
             }
         }
     }

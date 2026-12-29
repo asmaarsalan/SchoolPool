@@ -75,6 +75,9 @@ class AuthRepository {
                 onFailure(exception)
             }
     }
+    fun signOut() {
+        auth.signOut()
+    }
 }
 
 

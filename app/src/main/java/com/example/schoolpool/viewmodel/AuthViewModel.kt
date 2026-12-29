@@ -53,5 +53,8 @@ class AuthViewModel : ViewModel() {
             onSuccess = onSuccess,
             onFailure = onFailure
         )
+    }fun signOut() {
+        repository.signOut()
     }
+
 }

@@ -22,11 +22,10 @@ class LocationViewModel : ViewModel() {
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage
 
-    init {
-        searchLocations("Elsie Mcgill Secondary School, Ontario")
-    }
+
     fun searchLocations(query: String) {
         viewModelScope.launch {
+            Log.d("SchoolPoolAPI", "User typed: $query")
             _isLoading.value = true
             _errorMessage.value = null
 
