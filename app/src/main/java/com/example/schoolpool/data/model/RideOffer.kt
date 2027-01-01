@@ -2,15 +2,14 @@ package com.example.schoolpool.data.model
 
 data class RideOffer(
 
+    val id: String = "",
     val driverId: String = "",
 
     val morningAvailable: Boolean = false,
     val morningLocation: String = "",
-    val morningLocationType: String = "",
 
     val afternoonAvailable: Boolean = false,
     val afternoonLocation: String = "",
-    val afternoonLocationType: String = "",
 
     val availableSeats: Int = 3,
 

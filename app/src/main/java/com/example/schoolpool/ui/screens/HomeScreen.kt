@@ -9,6 +9,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import com.example.schoolpool.R
+
+
 
 @Composable
 fun HomeScreen(
@@ -22,18 +29,22 @@ fun HomeScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp),
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "SchoolPool",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            verticalArrangement = Arrangement.Top
+        ){
+            Spacer(modifier = Modifier.height(75.dp))
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Image(
+                    painter = painterResource(
+                        id = R.drawable.schoolpool_logo
+                    ),
+            contentDescription = "SchoolPool Logo",
+            modifier = Modifier.size(260.dp),
+            contentScale = ContentScale.Fit
+        )
+
+            Spacer(modifier = Modifier.height(20.dp))
 
             Text(
                 text = "Connecting Parents. Sharing Rides.",
@@ -41,7 +52,7 @@ fun HomeScreen(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(18.dp))
 
             Text(
                 text = "Welcome to SchoolPool!",
@@ -49,14 +60,14 @@ fun HomeScreen(
                 fontWeight = FontWeight.Bold
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = "A parent-powered school carpool community designed to make daily school travel easier, more convenient and connected.",
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Button(
                 onClick = onNavigateToLogin,
@@ -65,7 +76,7 @@ fun HomeScreen(
                 Text("Parent Login")
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             OutlinedButton(
                 onClick = onNavigateToRegister,

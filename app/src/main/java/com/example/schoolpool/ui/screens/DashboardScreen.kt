@@ -13,13 +13,21 @@ import androidx.compose.ui.unit.dp
 import com.example.schoolpool.data.firebase.Parent
 import com.example.schoolpool.viewmodel.AuthViewModel
 import com.example.schoolpool.viewmodel.FirestoreViewModel
-
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import com.example.schoolpool.R
+import com.example.schoolpool.ui.theme.SchoolPoolPlum
 @Composable
 fun DashboardScreen(
     firestoreViewModel: FirestoreViewModel,
     authViewModel: AuthViewModel,
     onLogout: () -> Unit,
-    onOfferRideClick: () -> Unit
+    onOfferRideClick: () -> Unit,
+    onBrowseRideRequestsClick: () -> Unit,
+    onFindCarpoolClick: () -> Unit,
+    onRequestRideClick: () -> Unit,
+    onMyCarpoolClick: () -> Unit
 ) {
     var parent by remember { mutableStateOf<Parent?>(null) }
     var isLoading by remember { mutableStateOf(true) }
@@ -52,11 +60,13 @@ fun DashboardScreen(
         ) {
             Spacer(modifier = Modifier.height(32.dp))
 
-            Text(
-                text = "SchoolPool",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+            Image(
+                painter = painterResource(
+                    id = R.drawable.schoolpool_logo
+                ),
+                contentDescription = "SchoolPool Logo",
+                modifier = Modifier.size(150.dp),
+                contentScale = ContentScale.Fit
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -78,7 +88,8 @@ fun DashboardScreen(
                     Text(
                         text = "Welcome, ${parent!!.firstName}!",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = SchoolPoolPlum
                     )
 
                     Spacer(modifier = Modifier.height(24.dp))
@@ -98,24 +109,40 @@ fun DashboardScreen(
                         ) {
                             Text("Offer a Ride")
                         }
+                        Spacer(modifier = Modifier.height(10.dp))
                     }
-
+                    if (parent!!.offeringRide) {
+                        Button(
+                            onClick = onBrowseRideRequestsClick,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Browse Ride Requests")
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                    }
                     if (parent!!.lookingForRide) {
                         Button(
-                            onClick = {
+                            onClick = onFindCarpoolClick,
                                 // Find Carpool navigation will be connected next
-                            },
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Find a Carpool")
                         }
+                        Spacer(modifier = Modifier.height(10.dp))
+                    }
+                    if (parent!!.lookingForRide) {
+                        Button(
+                            onClick = onRequestRideClick,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Request a Ride")
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
                     }
 
                     if (parent!!.offeringRide || parent!!.lookingForRide) {
                         OutlinedButton(
-                            onClick = {
-                                // My Carpool navigation will be connected next
-                            },
+                            onClick = onMyCarpoolClick,                                // My Carpool navigation will be connected next
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("My Carpool")
